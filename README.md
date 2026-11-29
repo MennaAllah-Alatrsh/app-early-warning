@@ -3,7 +3,7 @@
 منصة سحابية تتيح لمدير المنتج البحث عن أي تطبيق على Google Play، اختيار منافسين، سحب المراجعات الحية،
 تدريب نماذج لاكتشاف الشكاوى الحرجة، ومقارنة الأداء مع تقرير تنفيذي مولَّد بـ Gemini 2.5 Flash.
 
-**التطبيق الحي:** `ضعي رابط Streamlit Cloud هنا`
+**التطبيق الحي:** `https://early-warning-menna.streamlit.app/`
 
 ## المزايا
 1. بحث ديناميكي (`google-play-scraper.search`) + اختيار تطبيق أساسي و2–4 منافسين وعدد المراجعات.
@@ -18,15 +18,9 @@
 ## التشغيل محليًا
 ```bash
 pip install -r requirements.txt
-cp .streamlit/secrets.toml.example .streamlit/secrets.toml   # ثم ضعي مفتاحك
+cp .streamlit/secrets.toml.example .streamlit/secrets.toml   # ثم ضع مفتاحك
 streamlit run app.py
 ```
-
-## النشر على Streamlit Cloud
-1. ارفعي المجلد إلى GitHub (الملف `secrets.toml` مستثنى عبر `.gitignore`).
-2. من share.streamlit.io اختاري المستودع والملف `app.py`.
-3. من Settings > Secrets أضيفي: `GEMINI_API_KEY = "..."`.
-
 ## ملاحظات تصميمية
 - التطبيقات بلا مراجعات أو فشل السحب يتم تخطيها مع تنبيه، ويُرفض التدريب إن قلّت البيانات أو غابت إحدى الفئتين.
 - التقسيم 80/20 مع `stratify` عند الإمكان، والموازنة بـ `class_weight="balanced"` لمعالجة اختلال الفئات.
